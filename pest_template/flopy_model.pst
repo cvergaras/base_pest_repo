@@ -1,0 +1,88 @@
+pcf
+* control data
+             restart          estimation
+        12        31         1         0        14
+         1         4              single               point         1
+   2.000000E+01  -3.000000E+00   3.000000E-01   1.000000E-02        -7
+   1.000000E+01   1.000000E+01   1.000000E-03
+   1.000000E-01
+         0   1.000000E-02         3         3   1.000000E-02         3
+         0         0         0
+* singular value decomposition
+         1
+  10000000    1.000000E-06
+1
+* parameter groups
+modelpar_inst:0        relative              1.0000000000E-02      0.0 switch                2.0000000000E+00      parabolic             1.0000000000E-05      5.0000000000E-01      smaller              
+* parameter data
+             pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:k_md  log                   relative              3.0000000000E+00      1.0000000000E-02      1.0000000000E+02      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+      pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:lay_max_pit  none                  relative              6.0000000000E+00      1.0000000000E+00      1.8000000000E+01      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+   pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:specific_yield  none                  relative              1.5000000000E-01      1.0000000000E-02      3.0000000000E-01      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:recharge_fraction  log                   relative              2.5000000000E-01      5.0000000000E-03      2.5000000000E-01      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+           pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:a_oval  none                  relative              2.0000000000E+02      5.0000000000E+01      1.0000000000E+03      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+           pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:b_oval  none                  relative              4.0000000000E+02      5.0000000000E+01      1.0000000000E+03      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+           pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:radius  none                  relative              1.0000000000E+02      5.0000000000E+01      3.5000000000E+02      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+ pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:specific_storage  log                   relative              1.0000000000E-04      1.0000000000E-06      1.0000000000E-03      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+  pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:downstream_head  none                  relative              -2.0000000000E+01     -3.5000000000E+02     0.0000000000E+00      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+              pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:k_w  log                   relative              8.0000000000E-01      6.0000000000E-01      2.6000000000E+00      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+   pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:cathment_flows  none                  relative              1.0000000000E+01      0.0000000000E+00      1.0000000000E+02      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+   pname:modelpar_inst:0_ptype:gr_usecol:value_pstyle:d_name:windsheltering  none                  relative              2.0000000000E-01      2.0000000000E-01      1.2000000000E+00      modelpar_inst:0       1.0000000000E+00      0.0000000000E+00      1          
+* observation groups
+oname:ss_otype:lst_usecol:downstream_head 
+oname:ss_otype:lst_usecol:gradient_distance_m 
+oname:ss_otype:lst_usecol:gradient 
+oname:ss_otype:lst_usecol:head_centre_column_zero_based 
+oname:ss_otype:lst_usecol:head_centre_layer_zero_based 
+oname:ss_otype:lst_usecol:head_centre 
+oname:ss_otype:lst_usecol:head_centre_row_zero_based 
+oname:ss_otype:lst_usecol:k_md 
+oname:ss_otype:lst_usecol:recharge_fraction 
+oname:ss_otype:lst_usecol:recharge_m_per_day 
+oname:ss_otype:lst_usecol:status 
+alt                  
+ddn                  
+rat                  
+* observation data
+              oname:ss_otype:lst_usecol:downstream_head_row:0  -4.2645162275E+01     1.0000000000E+00                    oname:ss_otype:lst_usecol:downstream_head 
+          oname:ss_otype:lst_usecol:gradient_distance_m_row:0  6.0425500000E+03      1.0000000000E+00                oname:ss_otype:lst_usecol:gradient_distance_m 
+                     oname:ss_otype:lst_usecol:gradient_row:0  2.9814057330E-03      1.0000000000E+00                           oname:ss_otype:lst_usecol:gradient 
+oname:ss_otype:lst_usecol:head_centre_column_zero_based_row:0  3.2000000000E+01      1.0000000000E+00      oname:ss_otype:lst_usecol:head_centre_column_zero_based 
+ oname:ss_otype:lst_usecol:head_centre_layer_zero_based_row:0  1.0000000000E+00      1.0000000000E+00       oname:ss_otype:lst_usecol:head_centre_layer_zero_based 
+                  oname:ss_otype:lst_usecol:head_centre_row:0  -4.8906837311E+00     1.0000000000E+00                        oname:ss_otype:lst_usecol:head_centre 
+   oname:ss_otype:lst_usecol:head_centre_row_zero_based_row:0  3.4000000000E+01      1.0000000000E+00         oname:ss_otype:lst_usecol:head_centre_row_zero_based 
+                         oname:ss_otype:lst_usecol:k_md_row:0  3.0000000000E+00      1.0000000000E+00                               oname:ss_otype:lst_usecol:k_md 
+            oname:ss_otype:lst_usecol:recharge_fraction_row:0  2.5000000000E-01      1.0000000000E+00                  oname:ss_otype:lst_usecol:recharge_fraction 
+           oname:ss_otype:lst_usecol:recharge_m_per_day_row:0  8.9041095890E-04      1.0000000000E+00                 oname:ss_otype:lst_usecol:recharge_m_per_day 
+                       oname:ss_otype:lst_usecol:status_row:0  0.0000000000E+00      1.0000000000E+00                             oname:ss_otype:lst_usecol:status 
+                                  oname:alt_otype:arr_i:0_j:0  1.0000000000E+00      1.0000000000E+00                                         alt                  
+                                 oname:alt_otype:arr_i:10_j:0  1.1436947958E+00      1.0000000000E+00                                         alt                  
+                                 oname:alt_otype:arr_i:11_j:0  1.0017680570E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:1_j:0  1.0000000000E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:2_j:0  1.0000000000E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:3_j:0  1.0000000000E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:4_j:0  1.0160979457E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:5_j:0  1.4162344681E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:6_j:0  1.1219393334E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:7_j:0  1.0011813921E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:8_j:0  1.0213932449E+00      1.0000000000E+00                                         alt                  
+                                  oname:alt_otype:arr_i:9_j:0  1.2583556663E+00      1.0000000000E+00                                         alt                  
+                                  oname:ddn_otype:arr_i:0_j:0  3.2455987649E+00      1.0000000000E+00                                         ddn                  
+                                  oname:ddn_otype:arr_i:1_j:0  3.0057628402E+00      1.0000000000E+00                                         ddn                  
+                                  oname:ddn_otype:arr_i:2_j:0  2.4582561907E+00      1.0000000000E+00                                         ddn                  
+                                  oname:ddn_otype:arr_i:3_j:0  9.8579943968E-01      1.0000000000E+00                                         ddn                  
+                                  oname:rat_otype:arr_i:0_j:0  2.6590048020E+00      1.0000000000E+00                                         rat                  
+                                  oname:rat_otype:arr_i:1_j:0  1.4474829736E+00      1.0000000000E+00                                         rat                  
+                                  oname:rat_otype:arr_i:2_j:0  1.1710906478E+00      1.0000000000E+00                                         rat                  
+                                  oname:rat_otype:arr_i:3_j:0  1.0305033933E+00      1.0000000000E+00                                         rat                  
+* model command line
+bash run_model.sh
+* model input/output
+Parameter_input_impr_more.csv.tpl org/Parameter_input_impr_more.csv
+ss_obs.csv.ins ss_obs.csv
+zone_max_alt.csv.ins zone_max_alt.csv
+zone_wt_drawdown.csv.ins zone_wt_drawdown.csv
+zone_wt_ratio.csv.ins zone_wt_ratio.csv
+++sweep_parameter_csv_file(sweep_in.csv)
+++sweep_output_csv_file(sweep_out.csv)
+++overdue_resched_fac(2)
+++overdue_giveup_fac(4)

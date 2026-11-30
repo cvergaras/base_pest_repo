@@ -1,0 +1,13 @@
+﻿name,value,partrans,parlbnd,parubnd,type
+K_md,3,log,0.01,100,float
+Lay_max_pit,6,none,1,18,int
+specific_yield,0.15,none,0.01,0.3,float
+recharge_fraction,0.25,log,0.005,0.25,float
+a_oval,200,none,50,1000,int
+b_oval,400,none,50,1000,int
+radius,100,none,50,350,float
+specific_storage,1.00E-04,log,1.00E-06,1.00E-03,float
+downstream_head,-20,none,-350,0,float
+K_w,0.8,log,0.6,2.6,float
+cathment_flows,10,none,0,100,float
+windsheltering,0.2,none,0.2,1.2,float

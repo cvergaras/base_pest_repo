@@ -1,0 +1,2 @@
+,org_file,model_file,use_cols,index_cols,fmt,sep,head_rows,upper_bound,lower_bound,operator,chkpar,apply_order,zero_based
+0,org/Parameter_input_impr_more.csv,Parameter_input_impr_more.csv,['value'],['name'],free,",",0,[1e+30],[-1e+30],d,12,999,True
