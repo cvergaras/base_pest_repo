@@ -1,14 +1,12 @@
 import os
 
-# GLM v4 build with NetCDF restart + Path-1 sed_zone_heat (first existing path
-# wins: local Mac build, then the devcontainer build). Must be set BEFORE the
+# GLM v4 build with NetCDF restart + Path-1 sed_zone_heat (SUSE 15.5 build in AED_Moser_Vergara). Must be set BEFORE the
 # clarena imports below: clarena preloads this libglm ahead of netCDF4/h5py so
 # GLM's NETCDF4 restart writes don't fail with "NetCDF: HDF error".
 # An already-set GLM_LIB (e.g. HPC module, or a patched test build) wins.
 if not os.environ.get("GLM_LIB"):
     for _glm_lib in (
-        "/Users/ver110/Dev/focal_py39/Hackathon/AED_Tools_Private/GLM/",
-        "/workspaces/focal_py39/Hackathon/AED_Tools_Private/GLM/",
+        "/scratch3/projects/pitlakes/AED_Moser_Vergara/binaries/SUSE/15.5/pglm_latest/",
     ):
         if os.path.isdir(_glm_lib):
             os.environ['GLM_LIB'] = _glm_lib
@@ -75,7 +73,7 @@ config.mf6.rch.rainfall_recharge_factor = float(parameters.loc["recharge_fractio
 print(f"coupled rainfall_recharge_factor from CSV: "
       f"{config.mf6.rch.rainfall_recharge_factor}  (was a fixed 0.25)")
 
-os.environ["PATH"] = "/workspaces/focal_py39/2025/clarena/bin:" + os.environ.get("PATH", "")
+os.environ["PATH"] = "/scratch3/projects/pitlakes/AED_Moser_Vergara/binaries/SUSE/15.5/glm_latest:/scratch3/projects/pitlakes/AED_Moser_Vergara/binaries/SUSE/15.5/pglm_latest:" + os.environ.get("PATH", "")
 print(os.environ.get("PATH"))
 
 # ---------------------------------------------------------------------------
@@ -104,7 +102,6 @@ species = [
         name=TRACER_NAME,
         initial_concentration=0.0,   # aquifer starts tracer-free
         boundary_concentration=0.0,  # no tracer at CHD / recharge boundaries
-        is_tracer=True,
     )
 ]
 

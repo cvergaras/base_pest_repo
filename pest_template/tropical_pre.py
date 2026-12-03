@@ -453,6 +453,26 @@ lak = flopy.mf6.ModflowGwflak(
     auxiliary="CONCENTRATION"
 )
 
+# LAK stage-area-volume table (TAB6), built from the pit geometry BEFORE the
+# first MF6 run. It reproduces MF6's own staircase (the stage/volume block that
+# mf6 prints to the .lst, one step per distinct pit-floor elevation) with a light
+# smoothing, and is attached to the LAK package so that MF6 uses it. clarena then
+# finds this table (LAK TABLES block, preferred over the .lst staircase) and
+# builds the GLM &morphometry H/A from the SAME rows, so both models share one
+# bathymetry for any a_oval / b_oval / lay_max_pit.
+import lak_bathymetry as lakb
+
+LAK_TAB_NROWS = 181          # table rows from pit floor to model top
+LAK_TAB_SMOOTH_M = 3.0       # moving-average width [m]; 0 keeps the raw staircase
+_tab_stage, _tab_vol, _tab_area = lakb.build_table(
+    dis.top.array, dis.botm.array, dis.delr.array, dis.delc.array, lak_conn,
+    nrows=LAK_TAB_NROWS, smooth_width=LAK_TAB_SMOOTH_M,
+)
+lakb.write_table_package(lak, _tab_stage, _tab_vol, _tab_area)
+print(f"LAK TAB6 {lakb.TAB_FILENAME}: {len(_tab_stage)} rows, stage "
+      f"{_tab_stage[0]:.2f}..{_tab_stage[-1]:.2f} m, area {_tab_area[0]:.0f}..{_tab_area[-1]:.0f} m2, "
+      f"volume {_tab_vol[-1]:.4g} m3")
+
 obs_file = "{}.lak.obs".format('Gage')
 csv_file = obs_file + ".csv"
 obs_dict = {

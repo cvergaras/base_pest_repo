@@ -474,6 +474,24 @@ lak = flopy.mf6.ModflowGwflak(
     auxiliary="CONCENTRATION"
 )
 
+# LAK stage-area-volume table (TAB6) built from the pit geometry BEFORE the
+# first MF6 run: MF6's own staircase (one step per distinct pit-floor elevation)
+# with a light smoothing. clarena prefers a LAK table over the .lst staircase, so
+# MF6 and GLM (&morphometry H/A) end up sharing this one bathymetry for any
+# a_oval / b_oval / lay_max_pit. Same block as tropical_pre.py.
+import lak_bathymetry as lakb
+
+LAK_TAB_NROWS = 181          # table rows from pit floor to model top
+LAK_TAB_SMOOTH_M = 3.0       # moving-average width [m]; 0 keeps the raw staircase
+_tab_stage, _tab_vol, _tab_area = lakb.build_table(
+    dis.top.array, dis.botm.array, dis.delr.array, dis.delc.array, lak_conn,
+    nrows=LAK_TAB_NROWS, smooth_width=LAK_TAB_SMOOTH_M,
+)
+lakb.write_table_package(lak, _tab_stage, _tab_vol, _tab_area)
+print(f"LAK TAB6 {lakb.TAB_FILENAME}: {len(_tab_stage)} rows, stage "
+      f"{_tab_stage[0]:.2f}..{_tab_stage[-1]:.2f} m, area {_tab_area[0]:.0f}..{_tab_area[-1]:.0f} m2, "
+      f"volume {_tab_vol[-1]:.4g} m3")
+
 obs_file = "{}.lak.obs".format('Gage')
 csv_file = obs_file + ".csv"
 obs_dict = {
@@ -671,8 +689,11 @@ new_ws = os.path.join(workspace, "..", "MF6model", "_coupled")
 
 
 source_kper = 2  # third stress period
-new_perlen = 36000#7200.0  # example: long stress period
-new_nstp = 1440#288
+# RECOVERY_PERLEN / RECOVERY_NSTP let a smoke test shorten the recovery without
+# editing this file; tropical_dyn_old.py reads the same two vars so the yaml
+# stays in sync. Unset = the production 100 years (36000 d, 1440 steps of 25 d).
+new_perlen = float(os.environ.get("RECOVERY_PERLEN", 36000))
+new_nstp = int(os.environ.get("RECOVERY_NSTP", 1440))
 new_tsmult = 1.0
 
 sim = flopy.mf6.MFSimulation.load(
