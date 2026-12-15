@@ -1,0 +1,25 @@
+# Build:   docker compose build
+# Shell:   docker compose run --rm pitlakes
+# One run: docker compose run --rm -w /work/pest_template pitlakes python forward_run.py
+# Sweep:   docker compose run --rm pitlakes python sweep_setup.py
+#
+# clarena and AED_Tools_Private_2026 must be checked out next to this repo.
+services:
+  pitlakes:
+    image: pitlakes:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        clarena: ../clarena
+        aed: ../AED_Tools_Private_2026
+      args:
+        MF6_VERSION: "6.6.0"
+        PESTPP_VERSION: ""   # empty = latest PEST++ release
+    volumes:
+      - ./:/work
+    working_dir: /work
+    environment:
+      - OMP_NUM_THREADS=1
+    stdin_open: true
+    tty: true

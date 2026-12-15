@@ -1,4 +1,4 @@
-﻿name,value,partrans,parlbnd,parubnd,type
+name,value,partrans,parlbnd,parubnd,type
 K_md,3,log,0.01,100,float
 Lay_max_pit,6,none,1,18,int
 specific_yield,0.15,none,0.01,0.3,float

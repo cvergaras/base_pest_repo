@@ -1,0 +1,4 @@
+# The image only installs software; the repo is mounted at /work at run time.
+# Keep the build context small.
+*
+!Dockerfile
