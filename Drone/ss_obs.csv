@@ -1,0 +1,2 @@
+row,K_md,recharge_fraction,recharge_m_per_day,downstream_head,head_centre,head_centre_layer_zero_based,head_centre_row_zero_based,head_centre_column_zero_based,gradient,gradient_distance_m,status
+0,3.0,0.25,0.0008904109589041,-42.75796950771178,-4.995565536148201,1,34,32,0.0029644841774331,6042.55,0

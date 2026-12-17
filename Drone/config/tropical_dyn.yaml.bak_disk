@@ -1,0 +1,288 @@
+# Model configuration (nested config)
+sim_name: "NT_simulation"
+model_name: "NT_model"
+exe_name: "mf6"
+original_model_path: "MF6model/_coupled"
+verbosity_level: 1
+output_dir: "results"
+save_frequency: 10
+timestep_lenght: 1
+horizontal_dis: 1
+
+# Physical parameters (shared)
+gravity: 9.81
+water_density: 1000.0
+temperature_ref: 20.0
+
+# Master meteo file
+meteo_fl_master: "input/met_groote_200yr.csv"   # 2001-2020 record cycled 10x (see README_HPC.md)
+
+# -----------------------------------------------------------------------------
+# MODFLOW 6 #
+# -----------------------------------------------------------------------------
+mf6:
+  tdis:
+    time_units: "days"
+    start_date_time: &sim_start "2001-01-01"
+    nper: 1
+    # Multiple periods: list of mappings (use nper: 3 and list 3 items), e.g.:
+    # From MF6model/Fast_subdomain_daily_v5/BC_sub.tdis (perlen, nstp, tsmult)
+    perioddata:
+      # 100 years = 36000 d in 1440 steps of 25 d (coupling step). Keep in sync
+      # with new_perlen/new_nstp in tropical_pre.py.
+      - perlen: 36000.0
+        nstp: 1440
+    # Single period: one mapping (perlen, nstp, tsmult)
+    # perioddata:
+    #   perlen: 1000.0
+    #   nstp: 10
+    #   tsmult: 1.0
+
+  dis:
+    length_units: "meters"
+
+  oc:
+    save_head: true
+    save_budget: true
+    output_times: [0.0, 5.0, 10.0, 15.0, 20.0]
+
+  buy:
+    use_density: true
+    use_density_teos_10: true
+    density_reference: 1000.0
+    density_concentration_ratio: 0.71429
+    salt_water_density: 1025.0
+    fresh_water_density: 1000.0
+    background_salt_concentration: 1.5
+    lake_salt_concentration: 1.88185120000
+    boundary_salt_concentration: 1.5
+
+  # Fallback solver settings for the transport models (GWT/GWE). The GWF IMS
+  # comes from the template model. Per-model values below (gwt/gwe) override
+  # these. hclose = absolute closure on concentration / temperature (outer and
+  # inner); rclose = absolute residual closure in the model's own units
+  # (mass/time for GWT, energy/time for GWE). 1e-9 / 1e-7 were unreachable for
+  # O(10-1000) values and made every outer iteration exhaust ninner.
+  ims:
+    nouter: 50
+    ninner: 300
+    hclose: 1.0e-5
+    rclose: 1.0e-4
+    relax: 0.97
+
+  gwt:
+    diffusion_coefficient: 4.32e-5
+    longitudinal_dispersivity: 8.0
+    transverse_dispersivity: 0.8
+    xt3d_off: true
+    porosity: 0.25
+    save_concentration: true
+    nouter: 50
+    ninner: 300
+    hclose: 1.0e-5
+    rclose: 1.0e-4
+    relax: 0.97
+
+  gwe:
+    use_energy: true
+    initial_temperature: 32
+    boundary_temperature: 32
+    thermal_diffusivity: 6.0e-7
+    thermal_longitudinal_dispersivity: 5.0
+    thermal_transverse_dispersivity: 0.5
+    xt3d_off: true
+    specific_heat_capacity: 4186.0
+    density_water: 1000.0
+    density_solid: 2650.0
+    heat_capacity_water: 4186.0
+    heat_capacity_solid: 837.0
+    ktw: 0.5918
+    kts: 2.0
+    porosity: 0.25
+    # temperature closure in degC; rclose is in energy/time (J/d): per-cell
+    # energy fluxes here are ~1e7-1e9 J/d, so 1.0 is already ~1e-9 relative
+    nouter: 50
+    ninner: 300
+    hclose: 1.0e-5
+    rclose: 1.0
+    relax: 0.97
+
+  chd:
+    #h1: 8.28757273E+00
+    #h2: 5.39290292E+00
+    lake_level: -78.71355930
+    preserve_loaded_heads: false
+
+  rch:
+    initial_recharge_rate: 0.0008
+    update_recharge_from_meteo: True
+    rainfall_column: Rain
+    rainfall_recharge_factor: 0.25
+    include_temperature_aux: false
+    concentration: {salt: 0.0001}
+
+  
+
+# -----------------------------------------------------------------------------
+# GLM #
+# -----------------------------------------------------------------------------
+glm:
+  # GLM v4 NetCDF restart between coupling intervals (GLM writes/reads its own
+  # restart.nc instead of the legacy &init_profiles warm-start).
+  glm_version: 4
+
+  glm_setup:
+    sim_name: "Groote_glm"
+    max_layers: 2000        # was 500: "Array bounds error - too many layers"
+                            # (M + NumLayers > MaxLayers) on deep pits in hpc_30686987
+    min_layer_vol: 0.005
+    min_layer_thick: 0.5
+    max_layer_thick: 1.5
+    density_model: 1
+    non_avg: true
+
+  morphometry:
+    lake_name: "Groote_glm"
+    latitude: -20.353028
+    longitude: 119.53625
+    crest_elev: 320.0
+    bsn_vals: 18
+    H:
+      - 301
+      - 301.712
+      - 303.018285714286
+      - 304.324571428571
+      - 305.630857142857
+      - 306.937142857143
+      - 308.243428571429
+      - 309.549714285714
+      - 310.856
+      - 312.162285714286
+      - 313.468571428571
+      - 314.774857142857
+      - 316.081142857143
+      - 317.387428571429
+      - 318.693714285714
+      - 320
+      - 321
+    A:
+      - 0
+      - 5683.717121
+      - 45545.8263571429
+      - 91091.6527142857
+      - 136637.479071429
+      - 182183.305428571
+      - 227729.131785714
+      - 273274.958142857
+      - 318820.7845
+      - 364366.610857143
+      - 409912.437214286
+      - 455458.263571429
+      - 501004.089928571
+      - 546549.916285714
+      - 592095.742642857
+      - 637641.569
+      - 687641.569
+
+  time:
+    timefmt: 2
+    start: *sim_start
+    dt: 3600.0
+    timezone: 7.0
+    date_format: "YY-MM-DD HH:MM:SS"
+
+  output:
+    out_dir: "output"
+    out_fn: "output"
+    nsave: 24
+    csv_lake_fname: "lake"
+
+  init_profiles:
+    the_depths: [0, 10, 11.2864407]
+    the_heights: [0, 10, 11.2864407]
+    the_temps: [25,25,25]
+    the_sals: [1.5,1.5,1.5]
+    wq_init_vals: [0.700, 0.400, 0.400, 0.400, 0.400,  283.23, 283.23, 283.23]
+
+  mixing:
+    coef_mix_conv: 0.125
+    coef_wind_stir: 0.23
+    coef_mix_shear: 0.2
+    coef_mix_turb: 0.51
+    coef_mix_KH: 0.3
+    coef_mix_hyp: 0.5
+    deep_mixing: 2
+
+  meteorology:
+    met_sw: true
+    lw_type: "LW_IN"
+    rain_sw: false
+    atm_stab: 0
+    catchrain: false
+    rad_mode: 1
+    albedo_mode: 1
+    cloud_mode: 4
+    meteo_fl: "input/met2.csv"
+    subdaily: true
+    wind_factor: 1.0
+    sw_factor: 1.0
+    lw_factor: 1.0
+    at_factor: 1.0
+    rh_factor: 1.0
+    rain_factor: 1.0
+    cd: 0.0013
+    ce: 0.0013
+    ch: 0.0013
+    rain_threshold: 0.04
+    runoff_coef: 0.2
+    fetch_mode: 1
+    Aws: 10000
+    time_fmt: "YYYY-MM-DD hh:mm:ss"
+
+  light:
+    Kw: 0.01   # overridden per run by tropical_dyn.py from Parameter_input_impr_more.csv (K_w)
+
+  bird_model:
+    AP: 973
+    Oz: 0.279
+    WatVap: 1.1
+    AOD500: 0.033
+    AOD380: 0.038
+    Albedo: 0.2
+
+  inflow:
+    inflow_factor: [1.0]
+
+  outflow:
+    outflow_factor: [1.0]
+
+  sediment:
+    sed_heat_Ksoil: 0.0
+    sed_temp_depth: 0.2
+    sed_temp_mean: [5.0, 10.0, 20.0]
+    sed_temp_amplitude: [6.0, 8.0, 10.0]
+    sed_temp_peak_doy: [80.0, 70.0, 60.0]
+    benthic_mode: 1
+    n_zones: 3
+    zone_heights: [10.0, 30.0, 70.0]
+    sed_reflectivity: [0.1, 0.01, 0.01]
+    sed_roughness: [0.1, 0.01, 0.01]
+
+  wq_setup:
+    wq_lib: "aed"
+    wq_nml_file: "AED/aed.nml"
+    ode_method: 1
+    split_factor: 1
+    bioshade_feedback: true
+    repair_state: true
+
+
+  tracer:
+    enabled: true
+    create_new: [false, true, true]
+    species_name: ["salt", "tracer1", "calcium"]
+    concentration: [100.0, 10.9, 1.05]
+    layer: 12
+    row: 0
+    column: 50
+    injection_rate: 100.0

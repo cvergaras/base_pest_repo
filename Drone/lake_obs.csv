@@ -1,0 +1,4 @@
+obs,depth_m,salt,temp,tracer,lake_depth_m,n_layers,stratified,halocline_m,n_obs
+shallow,1.1449,1.45477,40.9042,10.2783,37.8701,9,1,1.0306,3
+epilimnion,0.51532,1.40064,41.8685,0,37.8701,9,1,1.0306,3
+hypolimnion,19.4504,1.49993,32.5822,10.2783,37.8701,9,1,1.0306,3
