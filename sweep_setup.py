@@ -68,11 +68,13 @@ pf.add_parameters(
 )
 
 pf.mod_sys_cmds.append(f"{PY} clean_outputs.py")
-pf.mod_sys_cmds.append(f"{PY} Tropical_steadystate_new_AInew.py")
+pf.mod_sys_cmds.append(f"{PY} Tropical_steadystate_no_deact_strict.py")
 pf.mod_sys_cmds.append(f"{PY} add_row_index.py")   # only reached if the model succeeded
-pf.mod_sys_cmds.append(f"{PY} Tropical_Dewatering_new.py")
+pf.mod_sys_cmds.append(f"{PY} Tropical_Dewatering_new_no_deact_fixed.py")
 pf.mod_sys_cmds.append(f"{PY} tropical_dyn_old.py")
 pf.mod_sys_cmds.append(f"{PY} postprocessing_woTracer.py")
+pf.mod_sys_cmds.append(f"{PY} PostProcessing.py")
+pf.mod_sys_cmds.append(f"{PY} plot_cross_section_v2.py")
 
 
 pf.add_observations(
