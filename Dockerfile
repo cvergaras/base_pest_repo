@@ -91,7 +91,7 @@ RUN pip install /src/clarena && rm -rf /src/clarena
 # MODFLOW 6 (same release as clarena's bundled libmf6.so) and PEST++.
 # libmf6.so is also placed where clarena looks first (clarena/bin/linux/).
 RUN get-modflow --repo modflow6 --release-id ${MF6_VERSION} \
-        --subset mf6,libmf6.so /usr/local/bin \
+        --subset mf6,libmf6.so,zbud6 /usr/local/bin \
     && if [ -n "${PESTPP_VERSION}" ]; then \
            get-pestpp --release-id ${PESTPP_VERSION} /usr/local/bin; \
        else \

@@ -43,8 +43,8 @@ mf6:
 
   oc:
     save_head: true
-    save_budget: false      # ~2.6 GB/worker at 272 steps, ~14 GB at 1440;
-                            # nothing reads gwf_tropical.cbb (v3 died: Errno 122)
+    save_budget: true       # needed for gwf_tropical.lak.cbb (lake budget);
+                            # the big gwf_tropical.cbb is kept empty in tropical_dyn*.py
     output_times: [0.0, 5.0, 10.0, 15.0, 20.0]
 
   buy:

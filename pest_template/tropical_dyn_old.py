@@ -135,6 +135,17 @@ print("one")
 mf6_model.create_ctp_package(layers=[0], temperatures=[float(ic_temps[0])])
 print("stops?")
 
+# Budget output: keep the lake budget (gwf_tropical.lak.cbb, ~10 KB per step, read
+# by postprocessing_plots.py) but not the groundwater cell-by-cell flows
+# (gwf_tropical.cbb, ~10 MB per step). MF6 needs oc.save_budget: true in the yaml
+# to write either file, so the flows are switched off package by package here.
+# Must run before initialize_api(), which rewrites the MF6 input files.
+mf6_model.gwf.name_file.save_flows = None
+for _pkg in mf6_model.gwf.packagelist:
+    for _opt in ("save_flows", "save_specific_discharge", "save_saturation"):
+        if hasattr(_pkg, _opt):
+            setattr(_pkg, _opt, None)
+
 mf6_model.initialize_api()
 print("here")
 glm_model = GLMModel.from_modflow(

@@ -194,13 +194,13 @@ zonbud = lak.output.zonebudget(a)
 zonbud.write_input()
 zonbud.run_model()
 # exe_name='C:/Users/mose0081/Modflow/zbud6'
-results = pd.read_csv("modflow6model/zonebud.csv")
+results = pd.read_csv(os.path.join(path, "zonebud.csv"))
 results = results[results.zone == 2]
 results.to_csv("zone_lak.csv")
 
 # %%
 # read in GLM output to compare that with the zone budget
-df = pd.read_csv(os.path.join(path_main, 'GLMmodel/GLM_tropical/output/lake_all.csv'))
+df = pd.read_csv('GLMmodel/GLM_tropical/output/lake_all.csv')
 # group every 25 rows (rows are daily and evenly spaced, so this = 25-day bins)
 subsampled = df.iloc[24::25].reset_index(drop=True)
 
