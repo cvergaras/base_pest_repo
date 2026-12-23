@@ -73,7 +73,7 @@ pf.mod_sys_cmds.append(f"{PY} add_row_index.py")   # only reached if the model s
 pf.mod_sys_cmds.append(f"{PY} Tropical_Dewatering_new_no_deact_fixed.py")
 pf.mod_sys_cmds.append(f"{PY} tropical_dyn_old.py")
 pf.mod_sys_cmds.append(f"{PY} postprocessing_woTracer.py")
-pf.mod_sys_cmds.append(f"{PY} PostProcessing.py")
+pf.mod_sys_cmds.append(f"{PY} postprocessing_plots.py")
 pf.mod_sys_cmds.append(f"{PY} plot_cross_section_v2.py")
 
 
